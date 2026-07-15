@@ -1,0 +1,55 @@
+[
+  {
+    "test": "sigma_scan",
+    "sigma": 2,
+    "alert_idx": 700,
+    "lead_time_h": 47.166666666666664,
+    "mae": 10.170418214428333
+  },
+  {
+    "test": "sigma_scan",
+    "sigma": 3,
+    "alert_idx": 702,
+    "lead_time_h": 46.833333333333336,
+    "mae": 10.323403840906478
+  },
+  {
+    "test": "sigma_scan",
+    "sigma": 4,
+    "alert_idx": 702,
+    "lead_time_h": 46.833333333333336,
+    "mae": 10.323403840906478
+  },
+  {
+    "test": "pre_alert",
+    "idx_before_alert": 200,
+    "mae": 18.564115493599026
+  },
+  {
+    "test": "pre_alert",
+    "idx_before_alert": 100,
+    "mae": 11.844120456861413
+  },
+  {
+    "test": "pre_alert",
+    "idx_before_alert": 50,
+    "mae": 9.723411903381347
+  },
+  {
+    "test": "pre_alert",
+    "idx_before_alert": 0,
+    "mae": 10.323403840906478
+  },
+  {
+    "test": "timeseries_cv",
+    "model": "LR",
+    "mae_mean": 5.144520127857831,
+    "mae_std": 3.2291956995382503
+  },
+  {
+    "test": "timeseries_cv",
+    "model": "Poly3",
+    "mae_mean": 12.093994459869169,
+    "mae_std": 10.954527326470597
+  }
+]

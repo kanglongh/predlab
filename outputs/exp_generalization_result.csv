@@ -1,0 +1,5 @@
+bearing,is_faulty,early_RUL_avg,late_RUL_avg,first_alert_idx,n_negative_predictions,judge
+B1,True,132.38150024414062,3.2860107421875,706,0,✅ 故障 bearing 正确检测
+B2,False,136.70970153808594,115.75878143310547,-1,0,✅ 健康 bearing 无误报
+B3,False,138.4433135986328,133.36679077148438,-1,0,✅ 健康 bearing 无误报
+B4,False,137.4456787109375,120.46345520019531,-1,0,✅ 健康 bearing 无误报

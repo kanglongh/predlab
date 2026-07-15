@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+
+# 深度方法 baseline (可选, 只在跑 exp_lstm_baseline.py / exp_tcn_baseline.py 时需要)
+# 用 conda 环境: pytorch2.11+cuda13.0 (或任何 PyTorch >= 2.0 + CUDA/CPU 环境)
+torch>=2.0

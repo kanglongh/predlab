@@ -1,0 +1,210 @@
+{
+  "k_values": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950
+  ],
+  "per_bearing": {
+    "B2": [
+      {
+        "k": 200,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 300,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 400,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 500,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 600,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 700,
+        "alerted": true,
+        "alert_at": 620
+      },
+      {
+        "k": 750,
+        "alerted": true,
+        "alert_at": 635
+      },
+      {
+        "k": 800,
+        "alerted": true,
+        "alert_at": 667
+      },
+      {
+        "k": 850,
+        "alerted": true,
+        "alert_at": 667
+      },
+      {
+        "k": 900,
+        "alerted": true,
+        "alert_at": 667
+      },
+      {
+        "k": 950,
+        "alerted": true,
+        "alert_at": 667
+      }
+    ],
+    "B3": [
+      {
+        "k": 200,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 300,
+        "alerted": true,
+        "alert_at": 281
+      },
+      {
+        "k": 400,
+        "alerted": true,
+        "alert_at": 309
+      },
+      {
+        "k": 500,
+        "alerted": true,
+        "alert_at": 309
+      },
+      {
+        "k": 600,
+        "alerted": true,
+        "alert_at": 309
+      },
+      {
+        "k": 700,
+        "alerted": true,
+        "alert_at": 309
+      },
+      {
+        "k": 750,
+        "alerted": true,
+        "alert_at": 466
+      },
+      {
+        "k": 800,
+        "alerted": true,
+        "alert_at": 610
+      },
+      {
+        "k": 850,
+        "alerted": true,
+        "alert_at": 705
+      },
+      {
+        "k": 900,
+        "alerted": true,
+        "alert_at": 705
+      },
+      {
+        "k": 950,
+        "alerted": true,
+        "alert_at": 705
+      }
+    ],
+    "B4": [
+      {
+        "k": 200,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 300,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 400,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 500,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 600,
+        "alerted": false,
+        "alert_at": null
+      },
+      {
+        "k": 700,
+        "alerted": true,
+        "alert_at": 618
+      },
+      {
+        "k": 750,
+        "alerted": true,
+        "alert_at": 618
+      },
+      {
+        "k": 800,
+        "alerted": true,
+        "alert_at": 663
+      },
+      {
+        "k": 850,
+        "alerted": true,
+        "alert_at": 670
+      },
+      {
+        "k": 900,
+        "alerted": true,
+        "alert_at": 663
+      },
+      {
+        "k": 950,
+        "alerted": true,
+        "alert_at": 663
+      }
+    ]
+  },
+  "summary": {
+    "B2": {
+      "total_tests": 11,
+      "total_alerts": 6,
+      "false_alarm_rate": 0.5454545454545454
+    },
+    "B3": {
+      "total_tests": 11,
+      "total_alerts": 10,
+      "false_alarm_rate": 0.9090909090909091
+    },
+    "B4": {
+      "total_tests": 11,
+      "total_alerts": 6,
+      "false_alarm_rate": 0.5454545454545454
+    }
+  },
+  "grand_total": {
+    "total_tests": 33,
+    "total_alerts": 22,
+    "false_alarm_rate": 0.6666666666666666
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "method": "cross_bearing_baseline_control_no_B1",
+  "description": "评估 B2/3/4 时, others 池排除 B1 (失效 bearing), 只用另外 2 个健康 bearing",
+  "per_bearing": {
+    "B2": {
+      "others_pool": [
+        "B3",
+        "B4"
+      ],
+      "alerts": 0,
+      "total": 11,
+      "false_alarm_rate": 0.0,
+      "alerts_at_k": []
+    },
+    "B3": {
+      "others_pool": [
+        "B2",
+        "B4"
+      ],
+      "alerts": 0,
+      "total": 11,
+      "false_alarm_rate": 0.0,
+      "alerts_at_k": []
+    },
+    "B4": {
+      "others_pool": [
+        "B2",
+        "B3"
+      ],
+      "alerts": 0,
+      "total": 11,
+      "false_alarm_rate": 0.0,
+      "alerts_at_k": []
+    }
+  },
+  "summary": {
+    "total_alerts": 0,
+    "total_tests": 33,
+    "false_alarm_rate": 0.0
+  },
+  "comparison_to_original": {
+    "original_full_pool_rate": 0.0,
+    "clean_pool_rate": 0.0,
+    "note": "原版 others 池 = [B1, B{other 2}], 含失效 B1; 对照 others 池 = [B{other 2}], 仅健康 bearing"
+  },
+  "verdict": "方向 A 在洁净 others 池下依然 0% 误报 · 方法本身鲁棒"
+}

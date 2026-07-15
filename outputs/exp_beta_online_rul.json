@@ -1,0 +1,223 @@
+{
+  "method": "self_baseline_online_rul_dual_metric",
+  "forecast_h_files": 10,
+  "forecast_h_hours": 1.6666666666666667,
+  "B1_results": [
+    {
+      "k": 200,
+      "alert_at": null,
+      "lead_h": null,
+      "ttf_true": 130.5,
+      "rul_pred_nowcast": null,
+      "rul_pred_forecast": null,
+      "error_nowcast": null,
+      "error_forecast": null,
+      "status": "no_alert",
+      "phi_selected": [
+        84,
+        83,
+        52,
+        51,
+        14
+      ]
+    },
+    {
+      "k": 300,
+      "alert_at": null,
+      "lead_h": null,
+      "ttf_true": 113.83333333333333,
+      "rul_pred_nowcast": null,
+      "rul_pred_forecast": null,
+      "error_nowcast": null,
+      "error_forecast": null,
+      "status": "no_alert",
+      "phi_selected": [
+        84,
+        52,
+        14,
+        13,
+        85
+      ]
+    },
+    {
+      "k": 400,
+      "alert_at": 254,
+      "lead_h": 121.5,
+      "ttf_true": 97.16666666666667,
+      "rul_pred_nowcast": 96.64846801757812,
+      "rul_pred_forecast": 96.46697235107422,
+      "error_nowcast": 0.5181986490885464,
+      "error_forecast": 0.6996943155924527,
+      "status": "success",
+      "phi_selected": [
+        84,
+        52,
+        14,
+        86,
+        54
+      ]
+    },
+    {
+      "k": 500,
+      "alert_at": 254,
+      "lead_h": 121.5,
+      "ttf_true": 80.5,
+      "rul_pred_nowcast": 80.65949249267578,
+      "rul_pred_forecast": 80.67204284667969,
+      "error_nowcast": 0.15949249267578125,
+      "error_forecast": 0.1720428466796875,
+      "status": "success",
+      "phi_selected": [
+        84,
+        52,
+        85,
+        86,
+        14
+      ]
+    },
+    {
+      "k": 600,
+      "alert_at": 536,
+      "lead_h": 74.5,
+      "ttf_true": 63.833333333333336,
+      "rul_pred_nowcast": 63.66181945800781,
+      "rul_pred_forecast": 63.345359802246094,
+      "error_nowcast": 0.1715138753255232,
+      "error_forecast": 0.48797353108724195,
+      "status": "success",
+      "phi_selected": [
+        13,
+        14,
+        52,
+        74,
+        30
+      ]
+    },
+    {
+      "k": 700,
+      "alert_at": 536,
+      "lead_h": 74.5,
+      "ttf_true": 47.166666666666664,
+      "rul_pred_nowcast": 44.98540496826172,
+      "rul_pred_forecast": 44.15290832519531,
+      "error_nowcast": 2.1812616984049455,
+      "error_forecast": 3.013758341471352,
+      "status": "success",
+      "phi_selected": [
+        73,
+        13,
+        5,
+        6,
+        18
+      ]
+    },
+    {
+      "k": 750,
+      "alert_at": 536,
+      "lead_h": 74.5,
+      "ttf_true": 38.833333333333336,
+      "rul_pred_nowcast": 34.56938171386719,
+      "rul_pred_forecast": 33.17375946044922,
+      "error_nowcast": 4.263951619466148,
+      "error_forecast": 5.659573872884117,
+      "status": "success",
+      "phi_selected": [
+        14,
+        30,
+        13,
+        73,
+        17
+      ]
+    },
+    {
+      "k": 800,
+      "alert_at": 551,
+      "lead_h": 72.0,
+      "ttf_true": 30.5,
+      "rul_pred_nowcast": 27.044933319091797,
+      "rul_pred_forecast": 26.13492202758789,
+      "error_nowcast": 3.455066680908203,
+      "error_forecast": 4.365077972412109,
+      "status": "success",
+      "phi_selected": [
+        64,
+        103,
+        30,
+        25,
+        69
+      ]
+    },
+    {
+      "k": 850,
+      "alert_at": 546,
+      "lead_h": 72.83333333333333,
+      "ttf_true": 22.166666666666668,
+      "rul_pred_nowcast": 16.385154724121094,
+      "rul_pred_forecast": 15.213737487792969,
+      "error_nowcast": 5.781511942545574,
+      "error_forecast": 6.952929178873699,
+      "status": "success",
+      "phi_selected": [
+        64,
+        61,
+        103,
+        30,
+        25
+      ]
+    },
+    {
+      "k": 900,
+      "alert_at": 537,
+      "lead_h": 74.33333333333333,
+      "ttf_true": 13.833333333333334,
+      "rul_pred_nowcast": 7.816169738769531,
+      "rul_pred_forecast": 6.744174957275391,
+      "error_nowcast": 6.017163594563803,
+      "error_forecast": 7.089158376057943,
+      "status": "success",
+      "phi_selected": [
+        64,
+        103,
+        30,
+        25,
+        19
+      ]
+    },
+    {
+      "k": 950,
+      "alert_at": 537,
+      "lead_h": 74.33333333333333,
+      "ttf_true": 5.5,
+      "rul_pred_nowcast": -3.0659866333007812,
+      "rul_pred_forecast": -4.358158111572266,
+      "error_nowcast": 8.565986633300781,
+      "error_forecast": 9.858158111572266,
+      "status": "success",
+      "phi_selected": [
+        30,
+        103,
+        19,
+        64,
+        26
+      ]
+    }
+  ],
+  "B1_summary": {
+    "total_tests": 11,
+    "successful_alerts": 9,
+    "nowcast": {
+      "N": 9,
+      "MAE": 3.457127465142145,
+      "std": 2.8016413593826686,
+      "min": 0.15949249267578125,
+      "max": 8.565986633300781
+    },
+    "forecast": {
+      "N": 9,
+      "MAE": 4.255374060736763,
+      "std": 3.2272022100500637,
+      "min": 0.1720428466796875,
+      "max": 9.858158111572266
+    }
+  }
+}

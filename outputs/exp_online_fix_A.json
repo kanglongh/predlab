@@ -1,0 +1,220 @@
+{
+  "method": "cross_bearing_baseline",
+  "per_bearing": {
+    "B1": {
+      "is_faulty": true,
+      "n_alerts": 7,
+      "first_alert": 536,
+      "lead_h": 74.5,
+      "alerts_per_k": [
+        {
+          "k": 200,
+          "alert_at": null
+        },
+        {
+          "k": 300,
+          "alert_at": null
+        },
+        {
+          "k": 400,
+          "alert_at": null
+        },
+        {
+          "k": 500,
+          "alert_at": null
+        },
+        {
+          "k": 600,
+          "alert_at": 546
+        },
+        {
+          "k": 700,
+          "alert_at": 546
+        },
+        {
+          "k": 750,
+          "alert_at": 546
+        },
+        {
+          "k": 800,
+          "alert_at": 552
+        },
+        {
+          "k": 850,
+          "alert_at": 551
+        },
+        {
+          "k": 900,
+          "alert_at": 551
+        },
+        {
+          "k": 950,
+          "alert_at": 536
+        }
+      ]
+    },
+    "B2": {
+      "is_faulty": false,
+      "n_alerts": 0,
+      "first_alert": null,
+      "lead_h": 0,
+      "alerts_per_k": [
+        {
+          "k": 200,
+          "alert_at": null
+        },
+        {
+          "k": 300,
+          "alert_at": null
+        },
+        {
+          "k": 400,
+          "alert_at": null
+        },
+        {
+          "k": 500,
+          "alert_at": null
+        },
+        {
+          "k": 600,
+          "alert_at": null
+        },
+        {
+          "k": 700,
+          "alert_at": null
+        },
+        {
+          "k": 750,
+          "alert_at": null
+        },
+        {
+          "k": 800,
+          "alert_at": null
+        },
+        {
+          "k": 850,
+          "alert_at": null
+        },
+        {
+          "k": 900,
+          "alert_at": null
+        },
+        {
+          "k": 950,
+          "alert_at": null
+        }
+      ]
+    },
+    "B3": {
+      "is_faulty": false,
+      "n_alerts": 0,
+      "first_alert": null,
+      "lead_h": 0,
+      "alerts_per_k": [
+        {
+          "k": 200,
+          "alert_at": null
+        },
+        {
+          "k": 300,
+          "alert_at": null
+        },
+        {
+          "k": 400,
+          "alert_at": null
+        },
+        {
+          "k": 500,
+          "alert_at": null
+        },
+        {
+          "k": 600,
+          "alert_at": null
+        },
+        {
+          "k": 700,
+          "alert_at": null
+        },
+        {
+          "k": 750,
+          "alert_at": null
+        },
+        {
+          "k": 800,
+          "alert_at": null
+        },
+        {
+          "k": 850,
+          "alert_at": null
+        },
+        {
+          "k": 900,
+          "alert_at": null
+        },
+        {
+          "k": 950,
+          "alert_at": null
+        }
+      ]
+    },
+    "B4": {
+      "is_faulty": false,
+      "n_alerts": 0,
+      "first_alert": null,
+      "lead_h": 0,
+      "alerts_per_k": [
+        {
+          "k": 200,
+          "alert_at": null
+        },
+        {
+          "k": 300,
+          "alert_at": null
+        },
+        {
+          "k": 400,
+          "alert_at": null
+        },
+        {
+          "k": 500,
+          "alert_at": null
+        },
+        {
+          "k": 600,
+          "alert_at": null
+        },
+        {
+          "k": 700,
+          "alert_at": null
+        },
+        {
+          "k": 750,
+          "alert_at": null
+        },
+        {
+          "k": 800,
+          "alert_at": null
+        },
+        {
+          "k": 850,
+          "alert_at": null
+        },
+        {
+          "k": 900,
+          "alert_at": null
+        },
+        {
+          "k": 950,
+          "alert_at": null
+        }
+      ]
+    }
+  },
+  "summary": {
+    "B1_alerted": "True",
+    "B1_lead_h": 74.5,
+    "healthy_false_alarm_rate": 0.0,
+    "total_healthy_tests": 33,
+    "total_healthy_alerts": 0
+  }
+}

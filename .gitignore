@@ -1,0 +1,38 @@
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Data - never commit raw IMS or CFD cache
+data/ims_raw/
+data/**/*.npy
+data/**/*.npz
+data/**/*.pkl
+data/**/_private_backup/
+!data/README.md
+
+# Outputs (allow small CSV/PNG, block cache & scratch)
+outputs/cache/
+outputs/scratch/
+outputs/*.npz
+
+# Logs 允许进入, 但排除临时的
+logs/scratch_*.log
+
+# Private reference (临时目录, 改造完删除, 绝对不能进 git)
+_reference_private/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+*.env
+venv/
+.venv/

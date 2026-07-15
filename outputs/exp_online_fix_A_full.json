@@ -1,0 +1,241 @@
+{
+  "method": "cross_bearing_baseline_with_RUL_dual_metric",
+  "forecast_h_files": 10,
+  "forecast_h_hours": 1.6666666666666667,
+  "B1_results": [
+    {
+      "k": 200,
+      "alert_at": null,
+      "lead_h": 0,
+      "ttf_true": 130.5,
+      "rul_pred_nowcast": null,
+      "rul_pred_forecast": null,
+      "error_nowcast": null,
+      "error_forecast": null,
+      "status": "no_alert",
+      "phi_selected": [
+        15,
+        58,
+        57,
+        13,
+        41
+      ]
+    },
+    {
+      "k": 300,
+      "alert_at": null,
+      "lead_h": 0,
+      "ttf_true": 113.83333333333333,
+      "rul_pred_nowcast": null,
+      "rul_pred_forecast": null,
+      "error_nowcast": null,
+      "error_forecast": null,
+      "status": "no_alert",
+      "phi_selected": [
+        15,
+        58,
+        13,
+        57,
+        40
+      ]
+    },
+    {
+      "k": 400,
+      "alert_at": null,
+      "lead_h": 0,
+      "ttf_true": 97.16666666666667,
+      "rul_pred_nowcast": null,
+      "rul_pred_forecast": null,
+      "error_nowcast": null,
+      "error_forecast": null,
+      "status": "no_alert",
+      "phi_selected": [
+        15,
+        58,
+        57,
+        13,
+        40
+      ]
+    },
+    {
+      "k": 500,
+      "alert_at": null,
+      "lead_h": 0,
+      "ttf_true": 80.5,
+      "rul_pred_nowcast": null,
+      "rul_pred_forecast": null,
+      "error_nowcast": null,
+      "error_forecast": null,
+      "status": "no_alert",
+      "phi_selected": [
+        15,
+        58,
+        57,
+        13,
+        41
+      ]
+    },
+    {
+      "k": 600,
+      "alert_at": 546,
+      "lead_h": 72.83333333333333,
+      "ttf_true": 63.833333333333336,
+      "rul_pred_nowcast": 63.845680236816406,
+      "rul_pred_forecast": 63.68113327026367,
+      "error_nowcast": 0.012346903483070548,
+      "error_forecast": 0.15220006306966383,
+      "status": "success",
+      "phi_selected": [
+        15,
+        58,
+        57,
+        13,
+        14
+      ]
+    },
+    {
+      "k": 700,
+      "alert_at": 546,
+      "lead_h": 72.83333333333333,
+      "ttf_true": 47.166666666666664,
+      "rul_pred_nowcast": 45.46839141845703,
+      "rul_pred_forecast": 44.781646728515625,
+      "error_nowcast": 1.698275248209633,
+      "error_forecast": 2.3850199381510393,
+      "status": "success",
+      "phi_selected": [
+        15,
+        13,
+        57,
+        58,
+        73
+      ]
+    },
+    {
+      "k": 750,
+      "alert_at": 546,
+      "lead_h": 72.83333333333333,
+      "ttf_true": 38.833333333333336,
+      "rul_pred_nowcast": 35.15505599975586,
+      "rul_pred_forecast": 33.96150207519531,
+      "error_nowcast": 3.6782773335774763,
+      "error_forecast": 4.871831258138023,
+      "status": "success",
+      "phi_selected": [
+        15,
+        57,
+        58,
+        13,
+        14
+      ]
+    },
+    {
+      "k": 800,
+      "alert_at": 552,
+      "lead_h": 71.83333333333333,
+      "ttf_true": 30.5,
+      "rul_pred_nowcast": 28.908714294433594,
+      "rul_pred_forecast": 28.47964859008789,
+      "error_nowcast": 1.5912857055664062,
+      "error_forecast": 2.0203514099121094,
+      "status": "success",
+      "phi_selected": [
+        64,
+        15,
+        57,
+        58,
+        28
+      ]
+    },
+    {
+      "k": 850,
+      "alert_at": 551,
+      "lead_h": 72.0,
+      "ttf_true": 22.166666666666668,
+      "rul_pred_nowcast": 20.246036529541016,
+      "rul_pred_forecast": 19.972759246826172,
+      "error_nowcast": 1.9206301371256522,
+      "error_forecast": 2.193907419840496,
+      "status": "success",
+      "phi_selected": [
+        64,
+        15,
+        57,
+        58,
+        13
+      ]
+    },
+    {
+      "k": 900,
+      "alert_at": 551,
+      "lead_h": 72.0,
+      "ttf_true": 13.833333333333334,
+      "rul_pred_nowcast": 11.273357391357422,
+      "rul_pred_forecast": 10.863262176513672,
+      "error_nowcast": 2.559975941975912,
+      "error_forecast": 2.970071156819662,
+      "status": "success",
+      "phi_selected": [
+        64,
+        15,
+        57,
+        13,
+        58
+      ]
+    },
+    {
+      "k": 950,
+      "alert_at": 536,
+      "lead_h": 74.5,
+      "ttf_true": 5.5,
+      "rul_pred_nowcast": 0.326690673828125,
+      "rul_pred_forecast": -0.366790771484375,
+      "error_nowcast": 5.173309326171875,
+      "error_forecast": 5.866790771484375,
+      "status": "success",
+      "phi_selected": [
+        15,
+        13,
+        64,
+        72,
+        73
+      ]
+    }
+  ],
+  "B1_summary": {
+    "total_tests": 11,
+    "successful_alerts": 7,
+    "nowcast": {
+      "N": 7,
+      "MAE": 2.376300085158575,
+      "std": 1.5317598316256098,
+      "min": 0.012346903483070548,
+      "max": 5.173309326171875
+    },
+    "forecast": {
+      "N": 7,
+      "MAE": 2.922881716773624,
+      "std": 1.76389051652111,
+      "min": 0.15220006306966383,
+      "max": 5.866790771484375
+    }
+  },
+  "healthy_bearings": {
+    "B2": {
+      "total_tests": 11,
+      "alerts": 0,
+      "false_alarm_rate": 0.0
+    },
+    "B3": {
+      "total_tests": 11,
+      "alerts": 0,
+      "false_alarm_rate": 0.0
+    },
+    "B4": {
+      "total_tests": 11,
+      "alerts": 0,
+      "false_alarm_rate": 0.0
+    }
+  },
+  "overall_false_alarm_rate": 0.0
+}

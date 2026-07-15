@@ -1,0 +1,52 @@
+{
+  "phi_dim": 56,
+  "phi_name": "band[29]",
+  "baseline_bearings": [
+    2,
+    3,
+    4
+  ],
+  "baseline_files": 100,
+  "threshold_3sigma": 1.5411348342895508,
+  "B1_alert_idx": 706,
+  "B1_alert_lead_hours": 46.166666666666664,
+  "B1_holdout_mae_hours": 0.7172639937627883,
+  "per_bearing": [
+    {
+      "bearing": "B1",
+      "is_faulty": true,
+      "early_RUL_avg": 132.38150024414062,
+      "late_RUL_avg": 3.2860107421875,
+      "first_alert_idx": 706,
+      "n_negative_predictions": 0,
+      "judge": "✅ 故障 bearing 正确检测"
+    },
+    {
+      "bearing": "B2",
+      "is_faulty": false,
+      "early_RUL_avg": 136.70970153808594,
+      "late_RUL_avg": 115.75878143310547,
+      "first_alert_idx": -1,
+      "n_negative_predictions": 0,
+      "judge": "✅ 健康 bearing 无误报"
+    },
+    {
+      "bearing": "B3",
+      "is_faulty": false,
+      "early_RUL_avg": 138.4433135986328,
+      "late_RUL_avg": 133.36679077148438,
+      "first_alert_idx": -1,
+      "n_negative_predictions": 0,
+      "judge": "✅ 健康 bearing 无误报"
+    },
+    {
+      "bearing": "B4",
+      "is_faulty": false,
+      "early_RUL_avg": 137.4456787109375,
+      "late_RUL_avg": 120.46345520019531,
+      "first_alert_idx": -1,
+      "n_negative_predictions": 0,
+      "judge": "✅ 健康 bearing 无误报"
+    }
+  ]
+}
