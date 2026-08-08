@@ -37,3 +37,4 @@ Thumbs.db
 venv/
 .venv/
 experiments/cache_xjtu15/
+docs/PROJECT_STATE.md
