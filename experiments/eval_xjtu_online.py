@@ -28,7 +28,8 @@ sys.path.insert(0, str(HERE.parent))  # predlab root
 from vibrolab_features import extract_cfd
 from predlab_anomaly import AnomalyDetector, hi_curve, persistence_alert
 
-DATA_BASE = r'C:\Users\31327\Desktop\CFD_私有资产\Data\XJTU-SY_Bearing_Datasets\Data\XJTU-SY_Bearing_Datasets'
+# XJTU-SY 数据路径: 环境变量指定 (公开数据集, 官网可申请; 不硬编码本地路径)
+DATA_BASE = os.environ.get('XJTU_DATA_BASE', '')
 FS = 25600; WINDOW = 4096; STEP = 2048
 CACHE_DIR = HERE / 'cache_xjtu15'
 CACHE_DIR.mkdir(exist_ok=True)
