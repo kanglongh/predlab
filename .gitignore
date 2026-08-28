@@ -22,6 +22,10 @@ logs/scratch_*.log
 # Private reference (临时目录, 改造完删除, 绝对不能进 git)
 _reference_private/
 
+# 文献检索的 API 响应缓存 (Crossref / arXiv / Semantic Scholar 的临时落盘)
+/*.json
+/*.xml
+
 # IDE
 .idea/
 .vscode/
