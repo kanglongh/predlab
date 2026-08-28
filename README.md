@@ -24,11 +24,13 @@ CFD 120维 → 健康基线 z-score (基线归一化) → 小MLP (120-64-32-1, s
 ```
 
 **结果 (跨数据集, 零改动)**:
-| 轴承 | 相关性 rho | 单调性 |
-|---|---|---|
-| XJTU 3_1 | 0.857 → **0.993** | 58% → **100%** |
-| XJTU 3_3 | 0.743 → **0.987** | 50% → **100%** |
-| XJTU 3_4 | 0.389 → **0.985** | 52% → **100%** |
+| 轴承 | 相关性 rho | 单调性 | 失效当刻分数 |
+|---|---|---|---|
+| XJTU 3_1 | 0.857 → **0.993** | 58% → **100%** | 0.49 |
+| XJTU 3_3 | 0.743 → **0.987** | 50% → **100%** | 0.87 |
+| XJTU 3_4 | 0.389 → **0.985** | 52% → **100%** | 0.37 |
+
+> **排序迁得动, 时钟迁不动**: rho 0.98+ / 单调 100% 说明"现在坏到几分"跨数据集答得出来; 但失效当刻分数在三个轴承上是 0.49 / 0.87 / 0.37 —— 锚点假设"失效=1"不成立, 所以外推的目标值无从确定.
 
 **三个方法论结论 (v2 验证)**
 1. **定量退化公式不跨数据集通用** — 指数/幂律/线性全部证伪 (r²<0.7). 退化是多阶段的, 单形公式无法统一描述 IMS 与 XJTU.
@@ -38,7 +40,7 @@ CFD 120维 → 健康基线 z-score (基线归一化) → 小MLP (120-64-32-1, s
 **边界 · RUL 是未解决的难关**: RUL 数值外推全部尝试失败:
 - 线性/指数/幂律外推: 公式不跨数据集通用 (r²<0.7), 证伪
 - 神经ODE (ds/dt=f(s)): 动力学可学 (自加速形状学出), 但状态变量标定跨数据集不一致
-- 锚点约束无标签学习: 训练域完美 (单调98%, 端点精确), 跨数据集标定被输入分布偏移破坏 (XJTU 3_1 失效时 s 仅 0.20)
+- 锚点约束无标签学习: 训练域完美 (单调98%, 端点精确), 跨数据集标定被输入分布偏移破坏 (这条路线下 XJTU 3_1 失效时 s 仅 **0.20**; 注意区别于上表保序回归流水线的 0.49 —— 两者是不同实验, 但都说明端点标定不跨数据集)
 - 结论: "分数→失效时间"的映射需要该设备类型的**历史故障案例集**来学习形状, 单个案例只够标定锚点(健康=0/失效=1), 不够学曲线形状. 检测与预测解耦是结构性的 — 检测零标签可用, RUL 是有监督问题.
 
 代码: `experiments/eval_rul_v2.py` (v2 训练+评估), `experiments/eval_xjtu_online.py` (v1 跨数据集).
@@ -62,21 +64,24 @@ CFD 120维 → 健康基线 z-score (基线归一化) → 小MLP (120-64-32-1, s
 
 **方法**: 每设备部署后, 健康段标定 → 检测 → 异常检出后用自己的历史曲线做在线指数拟合外推. 严格在线协议 (检查点 k 只用 t≤k 数据), 跨数据集零改动.
 
-**结果 (XJTU, 42h 长寿命轴承 3_1)**:
-| 检查点 | 相对误差 | 折算 MAE |
-|---|---|---|
-| 50% 寿命 | 47% | ~20h |
-| 70% 寿命 | 30% | ~12.6h |
-| 80% 寿命 | **5%** | **~0.4h** |
-| 90% 寿命 | 113% | ~28h |
+**结果 (XJTU, 三个轴承全报 · 相对误差)**:
+| 检查点 | 3_1 (2538min) | 3_3 (371min) | 3_4 (1515min) |
+|---|---|---|---|
+| 50% 寿命 | 47% | 65% | 275% |
+| 60% 寿命 | 47% | 56% | 304% |
+| 70% 寿命 | 30% | 15% | 423% |
+| 80% 寿命 | **5%** (~0.4h) | 37% | 538% |
+| 90% 寿命 | 113% | 82% | 1403% |
+
+**必须把 3_4 一起报**: 3_1 在 80% 寿命处 5% 确实漂亮, 但同一套方法在 3_4 上全程崩溃 (275-1403%) —— 退化早期曲线太平, 指数拟合的斜率估不准. **3_1 是最优案例, 不是代表性案例.** 只报 3_1 就是自欺, 跟实验 8A 只报故障 bearing B1 是同一类错误 (见下文 8A→8B 的完整路径).
 
 **与学界的保守对比 (协议不同, 不可直接比较)**:
 - 学界 SOTA (同数据集, 12训练3测试, 有标签): MAE 2-8h
-- 本方法 (跨数据集零改动, 零标签, 严格在线): 中期 30-47%, 后期 (80%寿命) ~0.4h
-- 定位: 中期精度落后 SOTA (数据不足是客观限制); 后期超过 SOTA (越接近失效越准, 恰是工业最需要的窗口); 末期 (90%+) 因 sigmoid 饱和发散
-- 局限: 单轴承 (3_1) 为最优案例; 3_4 (退化早期曲线太平) 拟合困难; 中期精度不足以支撑计划性检修, 仅适合预警窗口
+- 本方法 (跨数据集零改动, 零标签, 严格在线): **最好的轴承** 中期 30-47% / 后期 (80%寿命) ~0.4h; **最差的轴承** 全程 275-1403%
+- 定位: 在 3_1/3_3 上, 中期精度落后 SOTA (数据不足是客观限制), 后期 (80%寿命) 反而更准 —— 越接近失效越准, 恰是工业最需要的窗口; 末期 (90%+) 因 sigmoid 饱和发散
+- 局限: **方法对退化曲线形状敏感, 3 个轴承里 1 个完全不工作** —— 中期精度不足以支撑计划性检修, 仅适合预警窗口, 且部署前必须先确认该设备的退化形态
 
-代码: `experiments/eval_online_v2.py`
+代码: `experiments/eval_online_v2.py` (完整逐点数据见 [`outputs/VERIFICATION.md`](outputs/VERIFICATION.md) 实验 12)
 
 ### RUL 边界结论 (2026-08-09) · 参数可辨识性是瓶颈, 设备标定是必然
 
@@ -219,6 +224,12 @@ python experiments/exp_online_fix_A_control.py  # 对照: 排 B1 后依然 0% �
 # 泛化验证
 python experiments/exp_generalization.py       # B1 训 → B2/3/4 测
 
+# 跨数据集验证 (实验 10-13 · 需 XJTU-SY 的 CFD 缓存)
+python experiments/eval_xjtu_online.py         # 实验 10 · XJTU-15 零改动迁移 → 检测 15/15 / 虚警 0%
+python experiments/eval_rul_v2.py              # 实验 11 · 单调退化分数 → rho 0.98+ 但标定不迁 (需 PyTorch)
+python experiments/eval_online_v2.py           # 实验 12 · 在线自适应指数外推 (需 PyTorch)
+python experiments/eval_pinn_standard.py       # 实验 13 · 标准 PINN 对照 (需 PyTorch)
+
 # 生成 README 图
 python experiments/make_readme_figures.py
 ```
@@ -230,6 +241,10 @@ python experiments/make_readme_figures.py
 ## 数据与协议
 
 **数据集**: IMS Bearing Data Center Set 2 (NSF I/UCR Center for Intelligent Maintenance Systems, Rexnord Corp.). 4 个滚动轴承同轴运行, 转速 2000 rpm, 径向载荷 6000 lbs, 20 kHz 采样. 984 files × 每 file 20480 点 ≈ 164 小时. B1 内圈故障演化到失效, B2/B3/B4 全程健康.
+
+**跨数据集验证集**: XJTU-SY Bearing Data Set (西安交通大学 · 昇阳科技). 15 轴承, 3 工况 (转速/载荷组合), 25.6 kHz 采样, 全部 run-to-failure. 本仓库仅用于零改动迁移验证, 未参与任何训练或调参.
+
+> 两个数据集均为第三方发布, 本仓库不重分发原始数据. 使用本仓库结果时请一并引用原始数据集文献 (见 [数据集引用](#与学界工作的位置)).
 
 **特征体系**: CFD 120 维 (与 [vibrolab](https://github.com/kanglongh/vibrolab) 同源, 逐维公式一致):
 - 时域 12 维 (RMS / 峭度 / 波形因子等)
@@ -285,10 +300,15 @@ python experiments/make_readme_figures.py
 
 **Predlab 相对以上工作的独立价值**:
 
-1. **参数效率视角** — 5 篇文献都没做"传统 vs 深度"参数效率对比, 默认"更深更好". predlab 实测: 数据稀缺场景下传统方法效率高 60000×.
+1. **参数效率视角** — 5 篇文献都没做"传统 vs 深度"参数效率对比, 默认"更深更好". predlab 实测: 数据稀缺场景下传统方法参数效率高 ~6700× (学界 SOTA 100k+ 参数 vs HI-based ~15 个数).
 2. **严格滑动窗口 online 评估** — 5 篇文献都是 hold-out 或变体. predlab 用严格 online, 贴近真实工业部署.
 3. **反向陈述** — 学界罕见"我试了什么都不行", predlab 记录了 22 种事前选维公式全部失败.
 4. **主动暴露失败模式** — 8A → 8B 的完整路径 (66.7% 误报 → 修复) 在学界少见. 学界主流只报告能 work 的最终版本, 中间失败模式不进论文. predlab 保留 8A 数字 + 明说失败原因 + 展示修复路径.
+
+**数据集引用** (使用本仓库结果时请一并引用原始数据集):
+
+- **IMS Bearing Data Set** — Lee, J., Qiu, H., Yu, G., Lin, J., Rexnord Technical Services (2007). "IMS, University of Cincinnati. Bearing Data Set", *NASA Prognostics Data Repository*, NASA Ames Research Center, Moffett Field, CA. <https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/>
+- **XJTU-SY Bearing Data Set** — Wang, B., Lei, Y., Li, N., Li, N. (2020). "A Hybrid Prognostics Approach for Estimating Remaining Useful Life of Rolling Element Bearings". *IEEE Trans. Reliab.*, 69(1), 401-412. DOI: [10.1109/TR.2018.2882682](https://doi.org/10.1109/TR.2018.2882682). 数据集由西安交通大学与浙江长兴昇阳科技有限公司联合发布, 使用须引用该文.
 
 **参考文献**:
 
@@ -306,9 +326,12 @@ python experiments/make_readme_figures.py
 predlab/
 ├── experiments/                       # 实验脚本
 │   ├── prepare_ims.py                 # 数据准备: IMS 原始信号 → CFD 特征
+│   ├── vibrolab_features.py           # CFD 120 维特征提取 (与 vibrolab 同源)
+│   ├── predlab_anomaly.py             # 异常检测器 (健康基线 + 3σ 报警)
+│   ├── predlab_rul.py                 # HI / CUSUM / LR 外推
 │   ├── exp_dim_comparison.py          # 实验 1 · 4 策略 × k 扫描
+│   ├── exp_rul.py                     # 实验 1b · trend+PHI 5 维基准流水线
 │   ├── exp_single_dim_scan.py         # 实验 2 · 单维扫描 (发现 band[29])
-│   ├── exp_rul.py                     # trend+PHI 5 维基准流水线
 │   ├── exp_lstm_baseline.py           # 实验 5 · LSTM baseline
 │   ├── exp_tcn_baseline.py            # 实验 6 · TCN baseline
 │   ├── exp_holdout_comparison.py      # 实验 7 · Hold-out 协议敏感性
@@ -319,24 +342,37 @@ predlab/
 │   ├── exp_online_fix_A_full.py       # 实验 8B · 方向 A 完整版 (双口径 MAE, 核心)
 │   ├── exp_online_fix_A_control.py    # 实验 8B · 对照 (排 B1 后依然 0% 误报)
 │   ├── exp_generalization.py          # 实验 9 · B1 训 → B2/3/4 测
+│   ├── eval_xjtu_online.py            # 实验 10 · XJTU-15 跨数据集零改动 (检测 15/15)
+│   ├── eval_rul_v2.py                 # 实验 11 · 单调退化分数学习器 (v2)
+│   ├── eval_online_v2.py              # 实验 12 · 在线自适应指数外推 (v2)
+│   ├── eval_pinn_standard.py          # 实验 13 · 标准 PINN 对照 (v3 · Paris 物理损失)
 │   └── make_readme_figures.py         # 生成 README 图
 ├── outputs/                           # 实验产物
 │   ├── VERIFICATION.md                # 完整验证报告 (每个数字都可追溯)
 │   ├── dim_comparison.csv             # 4 策略 × k 扫描数据
+│   ├── dim_comparison_summary.txt     # 上表的汇总
 │   ├── single_dim_scan.csv            # 120 维单维扫描数据
-│   ├── exp_online_false_alarm.json    # 8A 误报证据
-│   ├── exp_online_fix_A_full.json     # 8B 方向 A 结果 (双口径)
+│   ├── exp_rul_result.json            # 实验 1b · trend+PHI 基准结果
 │   ├── exp_beta_online_rul.json       # 8A 双口径结果
+│   ├── exp_online_false_alarm.json    # 8A 误报证据 (同名 .csv 为可读版)
+│   ├── exp_online_fix_A.json          # 8B 初版 (只做 B1 报警)
+│   ├── exp_online_fix_A_full.json     # 8B 方向 A 结果 (双口径)
 │   ├── exp_online_fix_A_control.json  # 8B 对照 (排 B1)
-│   ├── exp_generalization_result.csv  # 泛化验证
-│   └── figures/                       # 图集
-├── predlab/                           # Python 包 (骨架)
+│   ├── exp_generalization_result.csv  # 泛化验证 (同名 .json 为结构化版)
+│   └── figures/                       # fig1 对比矩阵 · fig2 online RUL 曲线
+├── predlab/                           # Python 包
 │   ├── features.py                    # CFD 120 维特征提取 (与 vibrolab 同源)
-│   └── dim_selector.py                # 4 种选维策略
+│   ├── dim_selector.py                # 4 种选维策略
+│   ├── anomaly.py                     # 异常检测
+│   └── rul.py                         # RUL 预测
 ├── data/                              # 数据目录 (IMS 原始不进 git, 见 data/README.md)
+├── logs/                              # 运行日志 (临时日志不进 git)
 ├── requirements.txt
-└── LICENSE
+├── LICENSE
+└── README.md
 ```
+
+> **说明**: 实验 10-13 需要 XJTU-SY 的 CFD 特征缓存 (`experiments/cache_xjtu15/`), 该缓存不进 git —— XJTU-SY 数据集需自行从官方渠道获取后用 `prepare_ims.py` 的同源流程生成. 实验 3/4 (归因验证 / 22 指标全失败) 的脚本存放在私有档案, 公开仓库只保留元结论, 详见 [`outputs/VERIFICATION.md`](outputs/VERIFICATION.md).
 
 ---
 
