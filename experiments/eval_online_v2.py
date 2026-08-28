@@ -18,7 +18,8 @@ sys.path.insert(0, str(HERE))
 
 torch.manual_seed(42); np.random.seed(42)
 
-IMS = np.load(r'C:\Users\31327\Desktop\GitHub\predlab\data\ims_cache\ims_cfd_bearing1.npy').mean(axis=1).astype(np.float64)
+IMS_NPY = HERE.parent / 'data' / 'ims_cache' / 'ims_cfd_bearing1.npy'
+IMS = np.load(IMS_NPY).mean(axis=1).astype(np.float64)
 XJTU_FILES = {
     '3_1': ('cache_xjtu15/40Hz10kN_3_1.npy', 2538),
     '3_3': ('cache_xjtu15/40Hz10kN_3_3.npy', 371),

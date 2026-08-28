@@ -16,7 +16,8 @@ sys.path.insert(0, str(HERE))
 
 torch.manual_seed(42); np.random.seed(42)
 
-IMS = np.load(r'C:\Users\31327\Desktop\GitHub\predlab\data\ims_cache\ims_cfd_bearing1.npy').mean(axis=1).astype(np.float64)
+IMS_NPY = HERE.parent / 'data' / 'ims_cache' / 'ims_cfd_bearing1.npy'
+IMS = np.load(IMS_NPY).mean(axis=1).astype(np.float64)
 XJTU_FILES = {
     '3_1': ('cache_xjtu15/40Hz10kN_3_1.npy', 2538),
     '3_3': ('cache_xjtu15/40Hz10kN_3_3.npy', 371),
@@ -99,7 +100,9 @@ for bid, (path, true_life) in XJTU_FILES.items():
     win = max(5, T//100)
     def mono_ratio(s):
         ss = np.convolve(s, np.ones(win)/win, mode='valid')
-        return np.sum(np.diff(ss)>=-1e-4)/len(ss)
+        d = np.diff(ss)
+        # 分母是差分个数 len(d), 不是 len(ss); 阈值留 -1e-4 容差吸收浮点噪声
+        return np.sum(d >= -1e-4)/len(d)
     m_raw, m_mono = mono_ratio(s_raw), mono_ratio(s_mono)
 
     print(f'\nXJTU {bid} (真实寿命 {true_life}min):')
